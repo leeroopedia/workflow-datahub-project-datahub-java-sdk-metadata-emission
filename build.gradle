@@ -1,0 +1,55 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'io.datahub.examples'
+version = '0.1.0'
+sourceCompatibility = '11'
+
+repositories {
+    mavenCentral()
+    maven { url 'https://linkedin.jfrog.io/artifactory/datahub-public-repos' }
+}
+
+dependencies {
+    // DataHub Java SDK (V1) - core client library
+    implementation 'io.acryl:datahub-client:0.14.1'
+
+    // Logging
+    implementation 'org.slf4j:slf4j-api:2.0.9'
+    runtimeOnly 'ch.qos.logback:logback-classic:1.4.14'
+
+    // AWS SDK for S3 emitter example
+    implementation 'software.amazon.awssdk:s3:2.25.16'
+}
+
+// Entry points for each example
+task runRestExample(type: JavaExec) {
+    mainClass = 'io.datahub.examples.rest.RestEmitterExample'
+    classpath = sourceSets.main.runtimeClasspath
+    systemProperties = System.getProperties()
+}
+
+task runKafkaExample(type: JavaExec) {
+    mainClass = 'io.datahub.examples.kafka.KafkaEmitterExample'
+    classpath = sourceSets.main.runtimeClasspath
+    systemProperties = System.getProperties()
+}
+
+task runFileExample(type: JavaExec) {
+    mainClass = 'io.datahub.examples.file.FileEmitterExample'
+    classpath = sourceSets.main.runtimeClasspath
+    systemProperties = System.getProperties()
+}
+
+task runS3Example(type: JavaExec) {
+    mainClass = 'io.datahub.examples.s3.S3EmitterExample'
+    classpath = sourceSets.main.runtimeClasspath
+    systemProperties = System.getProperties()
+}
+
+// Default: run the REST example
+application {
+    mainClass = 'io.datahub.examples.rest.RestEmitterExample'
+}

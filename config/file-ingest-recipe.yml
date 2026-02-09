@@ -1,0 +1,17 @@
+# DataHub ingestion recipe for loading metadata from a JSON file
+# produced by the File emitter example.
+#
+# Usage:
+#   pip install acryl-datahub
+#   datahub ingest -c config/file-ingest-recipe.yml
+
+source:
+  type: file
+  config:
+    filename: output/metadata_output.json
+
+sink:
+  type: datahub-rest
+  config:
+    server: "http://localhost:8080"
+    # token: "<your-auth-token>"
